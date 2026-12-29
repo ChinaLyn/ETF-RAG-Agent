@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent 运行台 · rag-agent</title>
+  <link rel="stylesheet" href="/static/console.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%230f766e'/></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span>Agent 运行台<em>transparent run console</em></div>
+    <div class="tools">
+      <span class="conn" id="conn">未连接</span>
+      <span class="session-tag" id="session-tag" hidden></span>
+      <button class="btn ghost" id="btn-refresh" title="刷新运行列表">刷新</button>
+      <a class="btn ghost" href="/" title="回到问答页">返回问答</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左：运行列表 -->
+    <aside class="panel runs-panel">
+      <div class="panel-head">
+        <span>运行列表</span>
+        <select id="filter-status" title="按状态过滤">
+          <option value="">全部</option>
+          <option value="running">运行中</option>
+          <option value="awaiting_approval">等待审批</option>
+          <option value="done">完成</option>
+          <option value="error">失败</option>
+          <option value="timeout">超时</option>
+          <option value="cancelled">已取消</option>
+        </select>
+      </div>
+      <div class="runs" id="runs"><div class="empty">加载中…</div></div>
+    </aside>
+
+    <!-- 中：时间线 -->
+    <section class="panel timeline-panel">
+      <div class="panel-head">
+        <span class="tl-title" id="tl-title">选择一次运行</span>
+        <span class="run-actions">
+          <button class="btn ghost danger" id="btn-cancel" hidden title="请求取消当前运行">取消运行</button>
+        </span>
+      </div>
+
+      <div class="launch">
+        <textarea id="new-q" rows="1"
+          placeholder="直接发起一次 Agent 运行，比如：查一下 515880 最近 20 个交易日的收盘价"></textarea>
+        <button class="btn primary" id="btn-run">运行</button>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="empty">左侧选择一次运行，或直接发起新运行。<br />
+          <span class="muted">每一步 plan / 工具 / 回答都会实时出现在这里。</span></div>
+      </div>
+    </section>
+
+    <!-- 右：详情 -->
+    <aside class="panel detail-panel" id="detail">
+      <div class="empty">运行信息、最终回答与引用会显示在这里</div>
+    </aside>
+  </main>
+
+  <script src="/static/agent.js"></script>
+</body>
+</html>

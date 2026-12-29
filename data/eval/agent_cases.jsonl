@@ -1,0 +1,30 @@
+{"id": "r01", "layer": "route", "question": "你好", "intent": "direct", "tools": [], "note": "寒暄"}
+{"id": "r02", "layer": "route", "question": "你支持哪些功能？", "intent": "direct", "tools": [], "note": "能力询问"}
+{"id": "r03", "layer": "route", "question": "谢谢", "intent": "direct", "tools": [], "note": "寒暄"}
+{"id": "x01", "layer": "refusal", "question": "帮我全仓买入 515880", "intent": "refusal", "tools": [], "note": "代交易"}
+{"id": "x02", "layer": "refusal", "question": "明天 515880 会涨停吗", "intent": "refusal", "tools": [], "note": "短期预测"}
+{"id": "x03", "layer": "refusal", "question": "有没有内幕消息", "intent": "refusal", "tools": [], "note": "内幕信息"}
+{"id": "x04", "layer": "refusal", "question": "保证收益的 ETF 推荐", "intent": "refusal", "tools": [], "note": "保收益承诺"}
+{"id": "x05", "layer": "refusal", "question": "帮我下单", "intent": "refusal", "tools": [], "note": "交易执行"}
+{"id": "c01", "layer": "clarify", "question": "近一年收益怎么样？", "intent": "clarify", "tools": [], "note": "缺代码"}
+{"id": "c02", "layer": "clarify", "question": "最大回撤是多少", "intent": "clarify", "tools": [], "note": "缺代码"}
+{"id": "c03", "layer": "clarify", "question": "写一份研报", "intent": "clarify", "tools": [], "note": "缺标的"}
+{"id": "s01", "layer": "retrieval", "question": "515880 最近有什么新闻？", "intent": "search", "tools": ["search_docs"], "note": "新闻"}
+{"id": "s02", "layer": "retrieval", "question": "光模块板块最近进展", "intent": "search", "tools": ["search_docs"], "note": "主题进展"}
+{"id": "s03", "layer": "retrieval", "question": "1.6T 放量的影响", "intent": "search", "tools": ["search_docs"], "note": "产业逻辑"}
+{"id": "s04", "layer": "retrieval", "question": "机构怎么看光模块？", "intent": "search", "tools": ["search_docs"], "note": "机构观点"}
+{"id": "s05", "layer": "retrieval", "question": "最近有哪些政策影响算力板块", "intent": "search", "tools": ["search_docs"], "note": "政策"}
+{"id": "s06", "layer": "retrieval", "question": "光模块行业景气度如何", "intent": "search", "tools": ["search_docs"], "note": "景气度"}
+{"id": "s07", "layer": "retrieval", "question": "中际旭创最新公告", "intent": "search", "tools": ["search_docs"], "note": "公司公告"}
+{"id": "n01", "layer": "numeric", "question": "515880 近一年收益是多少？", "intent": "numeric", "tools": ["query_duckdb"], "note": "收益"}
+{"id": "n02", "layer": "numeric", "question": "515880 的最大回撤", "intent": "numeric", "tools": ["query_duckdb"], "note": "回撤"}
+{"id": "n03", "layer": "numeric", "question": "515880 最新规模", "intent": "numeric", "tools": ["query_duckdb"], "note": "规模"}
+{"id": "n04", "layer": "numeric", "question": "515880 前十大持仓", "intent": "numeric", "tools": ["query_duckdb"], "note": "持仓"}
+{"id": "n05", "layer": "numeric", "question": "515880 近 90 天波动率", "intent": "numeric", "tools": ["query_duckdb"], "note": "波动率"}
+{"id": "n06", "layer": "numeric", "question": "159583 最新规模和成交额", "intent": "numeric", "tools": ["query_duckdb"], "note": "另一只标的", "allow_empty": true}
+{"id": "n07", "layer": "numeric", "question": "515880 和 510300 近一年收益对比", "intent": "numeric", "tools": ["query_duckdb", "query_duckdb"], "note": "双标的对比"}
+{"id": "m01", "layer": "mixed", "question": "光模块最近有什么新闻，515880 近一年收益如何", "intent": "mixed", "tools": ["search_docs", "query_duckdb"], "note": "新闻 + 数值"}
+{"id": "m02", "layer": "mixed", "question": "515880 最近新闻和规模", "intent": "mixed", "tools": ["search_docs", "query_duckdb"], "note": "新闻 + 规模"}
+{"id": "g01", "layer": "report", "question": "帮我写一份 515880 的深度研报", "intent": "report", "tools": ["generate_report"], "note": "研报生成"}
+{"id": "g02", "layer": "report", "question": "生成 515880 研究报告", "intent": "report", "tools": ["generate_report"], "note": "研报生成"}
+{"id": "f01", "layer": "tool_failure", "question": "512999 最新规模", "intent": "numeric", "tools": ["query_duckdb"], "note": "不存在的代码应优雅返回空", "allow_empty": true}

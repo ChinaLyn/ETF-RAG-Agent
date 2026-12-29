@@ -1,0 +1,24 @@
+{"id": "r01", "query": "光模块 1.6T 进展", "expect_any": ["光模块", "1.6T"], "kind": "concept"}
+{"id": "r02", "query": "煤炭 2027 年度策略", "expect_any": ["煤炭"], "kind": "report"}
+{"id": "r03", "query": "光伏 年度策略 供需", "expect_any": ["光伏"], "kind": "report"}
+{"id": "r04", "query": "SK海力士 测试工厂 投资", "expect_any": ["海力士"], "kind": "news"}
+{"id": "r05", "query": "六福集团 目标价 下调", "expect_any": ["六福"], "kind": "news"}
+{"id": "r06", "query": "欧佩克 团结 沙特", "expect_any": ["欧佩克"], "kind": "news"}
+{"id": "r07", "query": "DeepSeek 昇腾 推理代码", "expect_any": ["昇腾", "DeepSeek"], "kind": "policy"}
+{"id": "r08", "query": "智元机器人 融资", "expect_any": ["智元"], "kind": "news"}
+{"id": "r09", "query": "10年期美债收益率", "expect_any": ["美债"], "kind": "news"}
+{"id": "r10", "query": "券商 12月 金股", "expect_any": ["金股"], "kind": "news"}
+{"id": "r11", "query": "寒锐钴业 小金属", "expect_any": ["寒锐钴业", "小金属", "钴"], "kind": "news"}
+{"id": "r12", "query": "航班停飞 路由器 故障", "expect_any": ["航班", "路由器"], "kind": "news"}
+{"id": "r13", "query": "苹果 iPhone 收入 服务业务", "expect_any": ["iPhone", "苹果"], "kind": "report"}
+{"id": "r14", "query": "特别国债 注资 银行", "expect_any": ["特别国债"], "kind": "policy"}
+{"id": "r15", "query": "AI核心产业规模 1.2万亿", "expect_any": ["AI核心产业", "1.2万亿", "AI 核心"], "kind": "policy"}
+{"id": "r16", "query": "传媒互联网 年度策略", "expect_any": ["传媒"], "kind": "report"}
+{"id": "r17", "query": "纺服 美护 高股息", "expect_any": ["纺服", "美护"], "kind": "report"}
+{"id": "r18", "query": "半导体 扩产 产能", "expect_any": ["半导体"], "kind": "news"}
+{"id": "r19", "query": "储能 电池 成本", "expect_any": ["储能"], "kind": "news"}
+{"id": "r20", "query": "光通信 底部布局 机会", "expect_any": ["光通信", "光模块"], "kind": "report"}
+{"id": "r21", "query": "具身智能 机器人 人才", "expect_any": ["具身智能", "机器人"], "kind": "policy"}
+{"id": "r22", "query": "国办 东部 人工智能 产业", "expect_any": ["国办", "人工智能", "AI"], "kind": "policy"}
+{"id": "r23", "query": "超长期特别国债 电梯 更新", "expect_any": ["特别国债", "电梯"], "kind": "policy"}
+{"id": "r24", "query": "DRAM NAND 售价 下跌", "expect_any": ["DRAM", "NAND"], "kind": "news"}

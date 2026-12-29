@@ -1,0 +1,18 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.4
+python-dotenv==1.0.1
+PyYAML==6.0.2
+requests==2.32.3
+numpy==2.2.1
+pymilvus==2.6.3
+duckdb==1.1.3
+imageio-ffmpeg==0.5.1
+pypdf==5.1.0
+# 扫描 PDF 渲染成图片后交给 VLM（视觉抽取链路）
+pymupdf==1.25.1
+python-multipart==0.0.20
+# 报告 skill：数值分析 + 机器学习 + 深度学习（CPU）
+pandas==2.2.3
+scikit-learn==1.6.1
+torch==2.5.1

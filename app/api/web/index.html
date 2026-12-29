@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETF 投研知识库 · rag-agent</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%234f46e5'/></svg>" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- 顶部 -->
+    <header class="topbar">
+      <div class="brand"><span class="dot"></span>ETF 投研知识库<em>rag-agent</em></div>
+      <div class="status">
+        <span class="pill" id="pill-docs">文档 …</span>
+        <span class="pill" id="pill-vectors">向量 …</span>
+        <span class="pill" id="pill-pending">待补偿 …</span>
+        <button class="pill reports-open" id="btn-reports" title="历史研报：查看、下载 HTML、打印 PDF">研报库</button>
+        <button class="pill mode-toggle" id="btn-mode" title="Agent 模式：走 /agent/run，回答卡里实时显示计划、工具与审批">Agent 模式 · 关</button>
+        <a class="pill console-link" href="/agent/ui" target="_blank" rel="noopener" title="打开 Agent 运行台：实时步骤、审批、回放">运行台</a>
+        <label class="pill upload" title="上传 txt / md / pdf / csv / html / json，worker 自动抽取入库">
+          <input type="file" id="file" hidden />
+          <span id="upload-label">上传资料</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- 空状态 -->
+    <section class="hero" id="hero">
+      <h1>把 5 万篇投研材料<br /><span class="grad">变成有出处的回答</span></h1>
+      <p class="sub">新闻、政策、研报统一入库 · 回答带 [n] 引用，可回溯到原文</p>
+
+      <div class="chips">
+        <button class="chip" data-q="最近 1.6T 光模块有哪些进展？涉及哪些公司？">1.6T 光模块进展</button>
+        <button class="chip" data-q="央行降准对券商 ETF 有什么影响？">降准与券商 ETF</button>
+        <button class="chip" data-q="半导体设备国产化率最新数据是多少？">半导体设备国产化</button>
+        <button class="chip" data-q="低空经济相关政策梳理">低空经济政策</button>
+        <button class="chip" data-q="黄金 ETF 近期资金流如何？">黄金 ETF 资金流</button>
+        <button class="chip" data-q="红利低波策略今年表现如何？">红利低波表现</button>
+      </div>
+
+      <div class="hint-row">
+        <span class="hint"><b>51,242</b> 篇文档</span>
+        <span class="hint"><b>52,299</b> 段向量</span>
+        <span class="hint">千问 text-embedding-v4 · DeepSeek 回答</span>
+      </div>
+    </section>
+
+    <!-- 对话 -->
+    <section class="messages" id="messages"></section>
+  </div>
+
+  <!-- 输入区 -->
+  <div class="composer">
+    <div class="composer-inner">
+      <div class="inputbox" id="inputbox">
+        <textarea id="q" rows="1" placeholder="问点什么，比如：最近 1.6T 光模块有哪些进展？"></textarea>
+        <button class="go" id="send" title="发送（Enter）">
+          <span id="send-text">发送</span>
+          <span class="spinner" id="send-spin" hidden></span>
+        </button>
+      </div>
+      <div class="composer-foot">
+        <span>Enter 发送 · Shift+Enter 换行</span>
+        <span id="foot-status">检索 → 引用 → 回答，全部走本地知识库</span>
+        <a href="/api-docs" target="_blank" rel="noopener">API 文档</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 研报库 -->
+  <div class="reports-modal" id="reports-modal" hidden>
+    <div class="reports-panel" role="dialog" aria-label="研报库">
+      <div class="reports-head">
+        <h2>研报库<em>reports</em></h2>
+        <button class="reports-close" id="reports-close" title="关闭">×</button>
+      </div>
+      <div class="reports-list" id="reports-list"></div>
+      <div class="reports-foot">
+        研报为草稿产物，对外使用前请人工核对引用与数字 · 下载 PDF 请在打开的报告中点「导出 PDF」
+      </div>
+    </div>
+  </div>
+
+  <!-- 上传状态气泡 -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

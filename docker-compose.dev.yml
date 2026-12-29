@@ -1,0 +1,13 @@
+# 本机快速调试：不启 milvus，用内存库
+services:
+  api:
+    build: .
+    environment:
+      STORE: memory
+      EMBED_PROVIDER: hash
+    ports:
+      - "8011:8010"      # 用 8011，避免和全栈的 8010 冲突
+    volumes:
+      - ./app:/app/app
+      - ./tests:/app/tests
+      - ./data:/app/data

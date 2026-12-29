@@ -1,0 +1,4 @@
+# graph 引擎（可选）：LangGraph 主循环依赖，不进 requirements.txt 主文件——
+# 本地开发需要 graph 时：pip install -r requirements.txt -r requirements-graph.txt
+langgraph==1.2.25
+langgraph-checkpoint-sqlite==3.1.3

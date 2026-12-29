@@ -1,0 +1,13 @@
+chunk:
+  max_tokens: 800
+  overlap: 100
+  min_chars: 10
+retrieve:
+  recall_k: 30
+  final_k: 8
+  use_rerank: false
+  rrf_k: 60
+embed:
+  batch_size: 10
+  concurrency: 4
+  max_chars: 1500

@@ -1,0 +1,17 @@
+: connected
+
+event: run.started
+data: {"seq": 1, "ts": "2026-12-28T16:53:59", "run_id": "run-3ad1b714c2bc", "type": "run.started", "data": {"question": "为 515880 写一份光模块行业深度研报", "session_id": "demo-etf-review", "resume": false, "planner": "rule", "require_approval": true}}
+
+event: step.started
+data: {"seq": 2, "ts": "2026-12-28T16:53:59", "run_id": "run-3ad1b714c2bc", "type": "step.started", "data": {"seq": 1, "kind": "plan", "name": "report", "args": {"calls": ["generate_report"]}}}
+
+event: step.finished
+data: {"seq": 3, "ts": "2026-12-28T16:53:59", "run_id": "run-3ad1b714c2bc", "type": "step.finished", "data": {"seq": 1, "kind": "plan", "name": "report", "status": "ok", "latency_ms": 0, "args": {"calls": ["generate_report"]}, "result": "{\"intent\": \"report\", \"reason\": \"报告生成请求\", \"planner\": \"rule\", \"answer\": \"\", \"signals\": [\"515880\"], \"calls\": [{\"name\": \"generate_report\", \"args\": {\"code\": \"515880\", \"topic\": \"为 光模块行业\", \"persist\": true}}]}", "error": "", "tokens_in": 0, "tokens_out": 0}}
+
+event: step.started
+data: {"seq": 4, "ts": "2026-12-28T16:53:59", "run_id": "run-3ad1b714c2bc", "type": "step.started", "data": {"seq": 2, "kind": "plan", "name": "approval", "args": {"calls": [{"name": "generate_report", "args": {"code": "515880", "topic": "为 光模块行业", "persist": true}}]}}}
+
+event: run.awaiting
+data: {"seq": 5, "ts": "2026-12-28T16:53:59", "run_id": "run-3ad1b714c2bc", "type": "run.awaiting", "data": {"type": "approval", "question": "计划里包含写操作，是否继续？", "run_id": "run-3ad1b714c2bc", "calls": [{"name": "generate_report", "args": {"code": "515880", "topic": "为 光模块行业", "persist": true}}], "turns": 0}}
+
